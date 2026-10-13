@@ -11,6 +11,7 @@ import "./tailwind.css";
 import "./fonts/fonts.css";
 import "./styles.css";
 import { App } from "./App.tsx";
+import "./ext/load.ts"; // local extensions (src/ext, custom-docs/extensions.md)
 import { AppCrash, CrashProbe } from "./components/AppCrash.tsx";
 import { LazySurface } from "./components/LazySurface.tsx";
 import { SettingsDialog } from "./components/lazySurfaces.ts";

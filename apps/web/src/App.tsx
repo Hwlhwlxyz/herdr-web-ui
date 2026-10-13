@@ -130,6 +130,7 @@ import { paneMoveNotice, useLayoutNotice, useLayoutRefused, useMoveRefused } fro
 import { PanePressContext } from "./lib/paneSubmitContext.ts";
 import { CrashProbe, RegionCrash } from "./components/AppCrash.tsx";
 import { RenderBoundary } from "./components/RenderBoundary.tsx";
+import { menuItems, Slot } from "./slots/registry.tsx"; // local extensions (custom-docs/extensions.md)
 import { usePaneLens, usePaneLensState, usePaneViewPicks } from "./lib/usePaneLens.ts";
 import { useShownCount } from "./lib/usageCounters.ts";
 import { moreFilesRun } from "./lib/appCounting.ts";
@@ -481,6 +482,7 @@ export function App() {
 
 
   const { selectedPane } = useSelectedPane({ store, selectedMachineId, snapshot, selectedPaneId });
+  const slotCtx = { machineId: selectedMachineId, pane: selectedPane, openFile: (path: string) => openFile({ path, paneId: selectedPaneId, machineId: selectedMachineId }) }; // local extensions
   useScreenWakeLock(settings.keepScreenOn && locked === false && selectedPane !== null);
   const { selectedWorkspace, presentedPaneId } = useSelectedLayout({ selectedPane, snapshot, drawerOpen, selectedMachineId, selectedPaneId, setSelectedPaneId, setAutoSelected });
   const tabStripMounted = selectedPane !== null && selectedWorkspace !== null;
@@ -641,6 +643,7 @@ export function App() {
     { id: "alerts", label: t("Alerts"), hint: bell.state, checked: bell.on, title: bell.title, icon: Bell, run: () => void bell.run() },
     ...paneMoreItems.filter((item) => !(foldFind && item.id === "search-conversation") && (!foldPane || item.id.startsWith("pane:")))
       .map((item, index) => index === 0 ? { ...item, divider: true } : item),
+    ...menuItems("header.more", slotCtx), // local extensions (custom-docs/extensions.md)
     ...(foldPane && more ? [{ id: "pane-group", label: t("Pane and tab…"), icon: PanelsTopLeft, divider: true, run: () => openMoreGroup("pane", more.anchor) }] : []),
     // a phone's account and Sign out of the hosted app, last, as the overview's foot had it: a desktop has them in
     // Settings → Devices and PCs, which the account line opens
@@ -937,6 +940,7 @@ export function App() {
         closeUnsent={closeUnsent} recover={recover} actions={actions} sidebarMachines={sidebarMachines} closeNewSession={closeNewSession}
         closeSessionHistory={closeSessionHistory} recentResumes={recentResumes} rememberResume={rememberResume} sessionHistoryWorkspace={sessionHistoryWorkspace}
         filesDialog={filesDialog} />
+      <Slot name="app.overlay" ctx={slotCtx} />{/* local extensions (custom-docs/extensions.md) */}
     </div></AppLayoutContext.Provider></MachineContext.Provider></MachineSessionsProvider>
     </RosterActivity>
     </PagePcs>
