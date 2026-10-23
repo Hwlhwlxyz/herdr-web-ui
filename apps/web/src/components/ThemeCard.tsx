@@ -24,6 +24,8 @@ export const THEME_NAMES: Record<ThemeId, string> = {
   dracula: "Dracula",
   nord: "Nord",
   vesper: "Vesper",
+  // local theme (custom-docs/eink-theme.md)
+  eink_custom: "E-ink Custom",
 };
 
 export function ThemeCard({ card, name, row, side, checked, focusable = checked, onPick }: { card: string; name: string; row: DrawnTheme; side: Mode; checked: boolean; focusable?: boolean; onPick: () => void }) {

@@ -8,7 +8,7 @@ import type { AnsiRole, HerdrThemeId } from "./herdr-themes.ts";
 import { mapTheme } from "./herdr-theme-proposal.ts";
 import type { Role } from "./herdr-theme-proposal.ts";
 
-export const APP_THEME_IDS: ReadonlySet<string> = new Set(["codex", "black"]);
+export const APP_THEME_IDS: ReadonlySet<string> = new Set(["codex", "black", "eink_custom"]); // local theme eink_custom (custom-docs/eink-theme.md)
 
 export type ThemeOverride = {
   readonly theme: HerdrThemeId;
