@@ -21,7 +21,7 @@
 | `src/lib/themes.generated.ts` | 生成文件 | 随便选一边，然后运行 `bun run generate:themes` |
 | `DESIGN.md` | 生成的 ANSI 表格多了一列 `eink_custom` | 同上，运行生成脚本 |
 | `src/components/ThemeCard.tsx` | `THEME_NAMES` 增加 `eink_custom: "E-ink Custom",` | 重新加上这一行 |
-| `src/lib/i18n/settings.{zh,ja,ko}.ts` | 各增加一行 `"E-ink Custom": …` | 重新加上 |
+| `src/lib/i18n.{zh,ja,ko}.ts`（基础词典，不是 `i18n/settings.*`：用到这个词的 `ThemeCard.tsx` 不属于 settings 分片，`i18n.test.ts` 会检查） | 各增加一行 `"E-ink Custom": …` | 重新加上 |
 | `shared/telemetry.ts` | `TELEMETRY_THEME_IDS` 增加 `"eink_custom"`（不加的话 `settings.ts` 的类型检查会失败） | 重新加上 |
 | `scripts/herdr-theme-overrides.ts` | `APP_THEME_IDS` 增加 `"eink_custom"`（说明这个主题不对应 herdr 的配色） | 重新加上 |
 
