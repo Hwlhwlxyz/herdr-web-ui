@@ -683,6 +683,8 @@ const BASE: Record<string, string> = {
   "Theme": "主题",
   "Dark": "深色",
   "Light": "浅色",
+  // local theme (custom-docs/eink-theme.md)
+  "E-ink Custom": "电子墨水（自定义）",
   "System": "跟随系统",
   "No answer": "无响应",
   "Machine offline": "机器离线",

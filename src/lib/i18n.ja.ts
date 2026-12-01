@@ -678,6 +678,8 @@ const BASE: Record<string, string> = {
   "Theme": "テーマ",
   "Dark": "ダーク",
   "Light": "ライト",
+  // local theme (custom-docs/eink-theme.md)
+  "E-ink Custom": "電子ペーパー（カスタム）",
   "System": "システム",
   "No answer": "応答なし",
   "Machine offline": "マシンがオフライン",
