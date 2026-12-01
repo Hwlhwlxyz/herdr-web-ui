@@ -608,6 +608,8 @@ const BASE: Record<string, string> = {
   "Theme": "테마",
   "Dark": "어둡게",
   "Light": "밝게",
+  // local theme (custom-docs/eink-theme.md)
+  "E-ink Custom": "전자잉크(사용자 지정)",
   "System": "시스템",
   "No answer": "응답 없음",
   "Trying again in {n} s": "{n}초 뒤 다시 시도합니다",
