@@ -7,7 +7,7 @@ export { MachineContext, useMachineApi, useMachineId } from "../lib/machineConte
 export { ApiError } from "@ovis/sdk/host";
 export { machinePath } from "../../../../packages/protocol/machines.ts";
 export { copyText } from "../lib/clipboard.ts";
-export { formatBytes } from "../lib/bridgeProgress.ts";
+export { formatBytes } from "../lib/formatBytes.ts";
 export { languageForPath, LINE_ELEMENT_LIMIT } from "../lib/highlight.ts";
 export { readFilePreviewText } from "../lib/filePreviewText.ts";
 export { useSettings } from "../lib/settings.ts";
