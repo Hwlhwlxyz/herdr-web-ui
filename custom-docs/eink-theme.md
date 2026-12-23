@@ -19,22 +19,21 @@
 |---|---|---|
 | `src/styles.css` | **文件末尾**追加 `[data-theme="light"][data-palette="eink_custom"] { … }`，紧跟其后的关闭动画规则 `[data-palette="eink_custom"] * { animation/transition: none !important }`，以及常亮块状光标规则 `[data-palette="eink_custom"] .xterm … .xterm-cursor.xterm-cursor-block`（只在 xterm 兜底时生效） | 保留这三块即可（解析器扫描整个文件，放在哪里都行；后两块不是主题块，解析器会跳过） |
 | `src/lib/themes.generated.ts` | 生成文件 | 随便选一边，然后运行 `bun run generate:themes` |
-| `DESIGN.md` | 生成的 ANSI 表格多了一列 `eink_custom` | 同上，运行生成脚本 |
 | `src/components/ThemeCard.tsx` | `THEME_NAMES` 增加 `eink_custom: "E-ink Custom",` | 重新加上这一行 |
 | `src/lib/i18n.{zh,ja,ko}.ts`（基础词典，不是 `i18n/settings.*`：用到这个词的 `ThemeCard.tsx` 不属于 settings 分片，`i18n.test.ts` 会检查） | 各增加一行 `"E-ink Custom": …` | 重新加上 |
-| `shared/telemetry.ts` | `TELEMETRY_THEME_IDS` 增加 `"eink_custom"`（不加的话 `settings.ts` 的类型检查会失败） | 重新加上 |
+| `packages/protocol/telemetry.ts` | `TELEMETRY_THEME_IDS` 增加 `"eink_custom"`（不加的话 `settings.ts` 的类型检查会失败） | 重新加上 |
 | `scripts/herdr-theme-overrides.ts` | `APP_THEME_IDS` 增加 `"eink_custom"`（说明这个主题不对应 herdr 的配色） | 重新加上 |
 
 除了生成的文件和 `styles.css` 的颜色块，其他每处都带有 `local theme` 注释：
 
 ```
-git grep -n "local theme" -- src shared scripts
+git grep -n "local theme" -- apps/web/src packages/protocol scripts
 ```
 
 合并上游之后：`bun run generate:themes` → `bun run typecheck` → `bun run build`。
 
-**已知的测试失败**：`scripts/telemetry-deployed.test.ts`（"the deployed Worker is this tree's"）会失败。
-它比较 `shared/telemetry.ts` 的指纹和上游已部署的 Worker，只要改了这个文件就会失败。这是上游发版时的检查，对 fork 没有影响。
+**以前已知的测试失败**：`scripts/telemetry-deployed.test.ts`（"the deployed Worker is this tree's"）比较 `packages/protocol/telemetry.ts`（原来的 `shared/telemetry.ts`）的指纹和上游已部署的 Worker，改了这个文件就会失败。
+2026-12-23 rebase 时这个测试已被上游删除，不再有这项失败。
 上游的 Worker 不认识 `eink_custom`，所以选了这个主题时，本机的匿名统计事件会被丢弃（等于不上报）。
 
 ---
@@ -109,21 +108,25 @@ git grep -n "local theme" -- src shared scripts
 没开系统设置时，面板关闭后会停在最后一帧，等 `sheets.ts` 的超时后才消失，多刷新一次，但不会卡住。
 
 **终端光标**：上游 0.5.0 起终端默认由 libghostty 绘制（#3035），xterm 只在 libghostty 不可用时兜底，或在折叠的镜像窗格里绘制。
-libghostty 的光标是叠在文字层上方的独立元素（`.ghostty-cursor`，`src/lib/ghostty/overlay.ts`），颜色写在内联样式里，不闪烁，所以关掉动画也照样显示，本主题不用为它做任何事。
+libghostty 的光标是叠在文字层上方的独立元素（`.ghostty-cursor`，由 `src/lib/ghostty/renderer.ts` 创建，样式在 `src/components/PaneTerminal.css`）。
+颜色从内联的 CSS 变量 `--ghostty-cursor-color` 取（回退到 `--term-cursor`），平时就有不透明度（块状 0.82），闪烁是另加的 `ghostty-cursor-blink` 动画（只在聚焦、程序要求闪烁时）。
+本主题的 `animation/transition: none` 只是让它不闪、不渐变，常亮显示，不用为它做任何事。
 xterm 兜底时问题还在：它的闪烁块状光标只靠闪烁动画涂色，不闪时的规则又比不过格子的内联颜色，关掉动画后，落在程序自己上过色的格子上时光标就消失了。
 `styles.css` 里紧跟关闭动画规则的那条规则只管 xterm：把块状光标改成常亮（`--term-cursor` 底、`--term-bg` 字），顺带少了每 0.5 秒一次的刷新。竖线、下划线光标不受影响。
-（2026-11-08 rebase 时按代码确认，未在真机上验证 libghostty 下的光标。）
+（2026-11-08 rebase 时按代码确认；2026-12-23 rebase 时按上游 #7183 改过的样式再确认。未在真机上验证 libghostty 下的光标。）
 
-**已知限制（与主题无关）**：Windows 上的 herdr 不支持 `terminal attach`，窗格靠 `pane.read` 镜像（`server/mirror.ts`），而 `pane.read` 不带光标位置，所以每一帧都隐藏光标。
+**已知限制（与主题无关）**：Windows 上的 herdr 不支持 `terminal attach`，窗格靠 `pane.read` 镜像（`apps/host/terminal/mirror.ts`），而 `pane.read` 不带光标位置，所以每一帧都隐藏光标。
 新版 Claude Code 用的是终端自己的光标，不再画反色格子，因此在 Windows 上任何主题都看不到 Claude 的输入光标。
-herdr 把 Windows attach 标为 not planned（herdrdev/herdr#4821），上游 web UI 也没有处理（2026-11-05 查过；2026-11-08 再查，`server/mirror.ts` 仍未改动）。Linux/macOS 走 attach，不受影响。
+herdr 把 Windows attach 标为 not planned（herdrdev/herdr#4821），上游 web UI 也没有处理（2026-11-05 查过；2026-11-08 再查，镜像代码仍未改动，现在在 `apps/host/terminal/mirror.ts`）。
+Linux/macOS 只有在 **Rust PTY 主机**（`bin/ovis-pty-sidecar`，`apps/host/pty/host.ts`）通过启动检测时才走 attach；找不到它时服务只在日志里写 `No PTY host: …`，然后同样退回镜像、没有光标。
+从源码部署时要运行 `bun scripts/pty-sidecar.ts install`（插件自己构建时会做，`bun install && bun run build` 不会），然后重启服务。
 
 **还没在真机上验证**：`#fff4ec`（悬停）、`#ffd0b0`（终端选区）；`#ffe8d8` `#ffe0e0` `#e0f2e0` 在色卡里测过，都是「一般」。
 
 上游的测试会检查对比度（`src/lib/settings.test.ts` palette）：文字、状态徽章（状态色叠在对应的 tint 上）、代码高亮、ANSI 颜色都要达到 4.5:1。
 
 调颜色的方法：修改 `styles.css` 里的颜色块 → `bun run generate:themes` → 运行测试
-`HERDR_TEST_MODE=unit bun test src/lib/settings.test.ts scripts/herdr-themes.test.ts src/lib/i18n.test.ts`。
+`HERDR_TEST_MODE=unit bun test apps/web/src/lib/settings.test.ts apps/web/src/lib/i18n.test.ts`（在仓库根目录运行；`scripts/herdr-themes.test.ts` 已被上游删除，#5332）。
 
 ---
 
