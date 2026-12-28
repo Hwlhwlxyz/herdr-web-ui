@@ -1,5 +1,6 @@
 import "./old.ts";
 import "./typed-whole.ts";
+import "./local/eink-motion.ts"; // local extensions (custom-docs/eink-theme.md)
 import { arrivalOf, leaving } from "./arrival.ts";
 import { tapped } from "./tapped.ts";
 import { Plus, SquareTerminal } from "lucide-react";

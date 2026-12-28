@@ -14,10 +14,10 @@
 
 ## 一、对上游文件的改动（合并时重点检查）
 
-新界面的内置主题只能写在上游自己的主题表里，没有扩展点，所以只能加行。每一处都带 `local theme` 注释：
+新界面的内置主题只能写在上游自己的主题表里，没有扩展点，所以只能加行。主题的每一处改动都带 `local theme` 注释，入口文件里的那一行带 `local extensions` 注释：
 
 ```
-git grep -n "local theme" -- next
+git grep -n -E "local (theme|extensions)" -- next
 ```
 
 | 文件 | 改动 | 合并冲突时 |
@@ -28,6 +28,14 @@ git grep -n "local theme" -- next
 | `next/client/terminal/settings.ts` | `COLORS` 增加 `"eink_custom light"`：背景、前景、光标、选区，然后是 16 个 ANSI 颜色 | 重新加上 |
 | `next/client/words/settings/{en,ja,ko,zh}.ts` | `themes` 增加 `eink_custom` 的名字 | 重新加上（`SettingsWords` 的类型来自 `en.ts`，其他语言少了会类型报错） |
 | `next/client/themes.test.ts` | `expect(themes).toHaveLength(10)` 改成 11 | 上游增减主题时，按上游的数字加 1 |
+| `next/client/main.tsx` | 开头的副作用 import 后面加一行 `import "./local/eink-motion.ts";` | 重新加上。只要在页面第一次播放脚本动画之前加载就行，位置不重要 |
+
+fork 自己的文件放在 `next/client/local/`，上游没有这个目录，不会冲突：
+
+| 文件 | 内容 |
+|---|---|
+| `next/client/local/eink-motion.ts` | eink_custom 下停掉脚本动画（见第三节） |
+| `next/client/local/eink-motion.test.ts` | 它的单元测试 |
 
 不需要改的：
 - 「运行中」的转圈图标：构建时 `next/client/turning.ts` 会给每个带 `--working: #…` 的 CSS 块生成一张动画图片，新块自动带上。关动画时用的是静态图标（见第三节）。
@@ -138,7 +146,10 @@ bun run build
 - 「运行中」的转圈图标（`.turns`）是动画图片，CSS 停不住，所以换成上游的静态图标；后台工作的呼吸点（`.breathes`）换成纯色。
 - 平滑滚动改为直接跳。
 
-用脚本控制的动画管不到：`moves.ts`、`screens/lift.ts`、`box/browser-shows.tsx` 只认系统的「减少动态效果」设置。**在墨水屏设备上请同时打开系统设置**（Android：设置 → 无障碍 → 移除动画）。
+脚本动画由 `next/client/local/eink-motion.ts` 处理（2026-12-28 加）。它们用 `element.animate()` 播放，CSS 规则管不到，上游只在系统打开「减少动态效果」时跳过（`moves.ts`、`moving.ts`、`screens/lift.ts`、`box/browser-shows.tsx`）。
+这个文件改写 `Element.prototype.animate`：页面是 eink_custom 时，动画一创建就 `finish()`，在浏览器画出任何一帧之前跳到最后一帧，等动画结束的代码照常往下走。
+没有终点的动画（无限循环、速度为 0）不能 `finish()`，就 `pause()` 停在第一帧。其他主题下原样不动。上游以后新加的脚本动画，只要用的是 `animate()`，也会被它管住。
+选了这个主题就不需要再打开系统的「减少动态效果」。系统设置仍然更彻底：它对所有主题都有效，而且上游会直接跳过这些动画，不只是跳到结尾。
 
 **终端光标**：新界面的终端由 libghostty 绘制，光标是单独的元素（`.ghostty-cursor`，`packages/terminal/terminal.css`），本身就有不透明度（块状 0.82），闪烁动画的最后一帧也是可见的。关掉动画后光标一直显示，不需要额外规则。旧界面那条 xterm 块状光标规则已经去掉。
 
