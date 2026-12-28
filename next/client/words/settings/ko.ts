@@ -23,7 +23,7 @@ export const words: SettingsWords = {
   search: "모든 설정 검색", found: "검색 결과", noneFound: "일치하는 설정이 없습니다.", openPage: (page) => `${page} 열기`, restore: "기본값으로 되돌리기", more: "설정 더 보기", changed: (n) => `${n}개 바꿈`,
   groups: { appearance: "모양", chat: "채팅", terminal: "터미널", alerts: "알림", shortcuts: "단축키", agents: "에이전트", permissions: "권한", models: "모델", usage: "사용량", runtime: "런타임", devices: "PC와 기기", github: "GitHub", experimental: "실험 기능", about: "정보" },
   sections: { typography: "타이포그래피", conversation: "대화", composer: "입력창", quickReplies: "빠른 답장", files: "파일", alertsFrom: "알림을 보낼 PC", agents: "에이전트", connections: "연결", thisDevice: "이 기기" },
-  themes: { amber: "앰버", charcoal: "차콜", codex: "Codex", catppuccin: "Catppuccin", "catppuccin-latte": "Catppuccin Latte", "tokyo-night": "Tokyo Night", "tokyo-night-day": "Tokyo Night Day" },
+  themes: { amber: "앰버", charcoal: "차콜", codex: "Codex", catppuccin: "Catppuccin", "catppuccin-latte": "Catppuccin Latte", "tokyo-night": "Tokyo Night", "tokyo-night-day": "Tokyo Night Day", "eink_custom": "전자잉크(사용자 지정)" /* local theme */ },
   appearance: {
     theme: "테마", dark: "어둡게", light: "밝게", system: "시스템", darkTheme: "어두운 화면 색상", lightTheme: "밝은 화면 색상", before: "이전 테마", after: "다음 테마", showDark: "다크 테마 보기", showLight: "라이트 테마 보기",
     uiFontSize: "인터페이스 글자 크기", uiFont: "인터페이스 글꼴", uiFontCustom: "직접 입력한 인터페이스 글꼴", custom: "직접 입력", terminalFont: "터미널 글꼴",

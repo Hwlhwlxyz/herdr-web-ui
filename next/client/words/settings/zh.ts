@@ -23,7 +23,7 @@ export const words: SettingsWords = {
   search: "搜索设置", found: "搜索结果", noneFound: "没有匹配的设置。", openPage: (page) => `打开${page}`, restore: "恢复默认值", more: "更多设置", changed: (n) => `已更改 ${n} 项`,
   groups: { appearance: "外观", chat: "聊天", terminal: "终端", alerts: "提醒", shortcuts: "快捷键", agents: "Agent", permissions: "权限", models: "模型", usage: "用量", runtime: "运行时", devices: "电脑和设备", github: "GitHub", experimental: "实验功能", about: "关于" },
   sections: { typography: "字体排印", conversation: "对话", composer: "输入框", quickReplies: "快捷回复", files: "文件", alertsFrom: "接收提醒的电脑", agents: "Agent", connections: "连接", thisDevice: "此设备" },
-  themes: { amber: "琥珀", charcoal: "炭灰", codex: "Codex", catppuccin: "Catppuccin", "catppuccin-latte": "Catppuccin Latte", "tokyo-night": "Tokyo Night", "tokyo-night-day": "Tokyo Night Day" },
+  themes: { amber: "琥珀", charcoal: "炭灰", codex: "Codex", catppuccin: "Catppuccin", "catppuccin-latte": "Catppuccin Latte", "tokyo-night": "Tokyo Night", "tokyo-night-day": "Tokyo Night Day", "eink_custom": "电子墨水（自定义）" /* local theme */ },
   appearance: {
     theme: "主题", dark: "深色", light: "浅色", system: "跟随系统", darkTheme: "深色主题", lightTheme: "浅色主题", before: "上一组主题", after: "下一组主题", showDark: "显示深色主题", showLight: "显示浅色主题",
     uiFontSize: "界面字号", uiFont: "界面字体", uiFontCustom: "自定义界面字体", custom: "自定义", terminalFont: "终端字体",

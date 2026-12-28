@@ -23,7 +23,7 @@ export const words: SettingsWords = {
   search: "設定を検索", found: "検索結果", noneFound: "一致する設定はありません。", openPage: (page) => `${page}を開く`, restore: "既定に戻す", more: "設定をさらに表示", changed: (n) => `${n} 件変更`,
   groups: { appearance: "外観", chat: "チャット", terminal: "ターミナル", alerts: "通知", shortcuts: "ショートカット", agents: "エージェント", permissions: "権限", models: "モデル", usage: "使用量", runtime: "ランタイム", devices: "PC とデバイス", github: "GitHub", experimental: "試験的な機能", about: "情報" },
   sections: { typography: "タイポグラフィ", conversation: "会話", composer: "入力欄", quickReplies: "クイック返信", files: "ファイル", alertsFrom: "通知を受け取る PC", agents: "エージェント", connections: "接続", thisDevice: "このデバイス" },
-  themes: { amber: "アンバー", charcoal: "チャコール", codex: "Codex", catppuccin: "Catppuccin", "catppuccin-latte": "Catppuccin Latte", "tokyo-night": "Tokyo Night", "tokyo-night-day": "Tokyo Night Day" },
+  themes: { amber: "アンバー", charcoal: "チャコール", codex: "Codex", catppuccin: "Catppuccin", "catppuccin-latte": "Catppuccin Latte", "tokyo-night": "Tokyo Night", "tokyo-night-day": "Tokyo Night Day", "eink_custom": "電子ペーパー（カスタム）" /* local theme */ },
   appearance: {
     theme: "テーマ", dark: "ダーク", light: "ライト", system: "システム", darkTheme: "ダークテーマ", lightTheme: "ライトテーマ", before: "前のテーマ", after: "次のテーマ", showDark: "ダークテーマを表示", showLight: "ライトテーマを表示",
     uiFontSize: "インターフェースの文字サイズ", uiFont: "インターフェースのフォント", uiFontCustom: "カスタムのインターフェースフォント", custom: "カスタム", terminalFont: "ターミナルのフォント",

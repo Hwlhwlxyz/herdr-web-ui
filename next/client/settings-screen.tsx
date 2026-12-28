@@ -48,13 +48,14 @@ const LazyEditor = ({ w, children }: { w: SettingsWords; children: ReactNode }) 
 const useDevices = later(() => import("./settings-devices.tsx"), "first"), useGitHub = later(() => import("./settings-github.tsx"), "first");
 const LazyDevices = (props: { pcs: readonly PcView[]; watchOnly: boolean; ofAccount: boolean; load: ReactNode; children: ReactNode }) => { const mod = useDevices(); /* the page of the account stands once that is known, and tells it by itself */ useStands(mod !== null && !props.ofAccount); return mod ? <mod.DevicesSettings {...props} /> : <Awaited part={useDevices} />; };
 const LazyGitHub = (props: { pcs: readonly PcView[]; watchOnly: boolean }) => { const mod = useGitHub(); useStands(mod !== null); return mod ? <mod.GitHubSettings {...props} /> : <Awaited part={useGitHub} />; };
-const THEMES: readonly ThemeKey[] = ["amber", "charcoal", "codex", "catppuccin", "catppuccin-latte", "tokyo-night", "tokyo-night-day"];
+const THEMES: readonly ThemeKey[] = ["amber", "charcoal", "codex", "catppuccin", "catppuccin-latte", "tokyo-night", "tokyo-night-day", "eink_custom" /* local theme */];
 const PALETTES: Record<string, string> = {
   "amber dark": "#12100e #181613 #211e1a #2d2924 #f0a830 #d8d0c3 #9b9183 #e8e0d3", "amber light": "#eeeae2 #faf8f3 #f2eee6 #dcd4c6 #8c5000 #2a251f #685e52 #2a251f",
   "charcoal dark": "#0f0f0f #171717 #1f1f1f #262626 #e8e4dc #cbc7c0 #918c85 #e8e4dc", "charcoal light": "#f2f2f0 #fafaf9 #efefed #dcdcd8 #242424 #242424 #5f5b56 #242424",
   "codex dark": "#15171b #1b1e24 #22262e #2d323d #5b9cf6 #e3e7ee #98a1b2 #eef2f7", "codex light": "#fbfcfd #f3f5f8 #eaeef4 #d8dee7 #2f6feb #1d2229 #555f6e #1d2229",
   "catppuccin dark": "#1e1e2e #181825 #2c2d3e #313244 #cba6f7 #cdd6f4 #bac2de #d1d5e1", "catppuccin light": "#eff1f5 #e6e9ef #fafbfc #ccd0da #712fc6 #4c4f69 #5c5f77 #4c4f5f",
   "tokyo-night dark": "#1a1b26 #1a1b26 #24283b #414868 #7aa2f7 #c0caf5 #a9b1d6 #c7cbdd", "tokyo-night light": "#e1e2e7 #e1e2e7 #c4c8da #a8aecb #2e7de9 #274dab #41508a #4f5664",
+  "eink_custom light": "#ffffff #ffffff #ffffff #555555 #a84400 #000000 #333333 #000000", // local theme (custom-docs/eink-theme.md)
 };
 
 /** Where they are a sheet with one page at a time: as today's, up to 640 pixels, and not where the panes are. */

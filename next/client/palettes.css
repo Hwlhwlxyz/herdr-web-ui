@@ -87,3 +87,28 @@
   --name: #274dab; --faint: #49578e; --tag-0: #004db6; --tag-1: #464d25; --tag-2: #664b10; --tag-3: #005680;
   --file: #005680;
 }
+/* local theme (custom-docs/eink-theme.md) - eink_custom: colour e-paper (Kaleido-style filter screens), light only.
+   Every hue comes from a family that stayed apart on the device's swatch test (black, red, orange, green, teal, magenta,
+   blue); surfaces are white, the few other grounds pale peach, pink and mint, never gray (gray grounds did not show)
+   and never yellow. Borders stand in for shadows, and the scrim is clear: any dimming refreshes the whole panel. */
+[data-theme="light"][data-palette="eink_custom"] {
+  color-scheme: light;
+  --bg: #ffffff; --chrome: #ffffff; --panel: #ffffff; --raised: #ffe8d8; --hover: #fff4ec; --box: #ffffff; --input: #ffffff; --well: #ffffff; --frame: #ffffff; --line: #555555; --line-strong: #000000; --edge: #555555; --hair: #555555;
+  --hair-strong: #000000; --text: #000000; --dim: #333333; --strong: #000000; --accent: #a84400; --accent-soft: #ffe8d8; --primary: #000000; --on-primary: #ffffff; --working: #a04c00; --behind: #0033aa; --blocked: #cc0000;
+  --done: #007a00; --notice: #a84400; --working-soft: #ffe8d8; --blocked-soft: #ffe0e0; --done-soft: #e0f2e0; --notice-soft: #ffe8d8; --merged: #a0007a; --merged-soft: #ffe0e0; --bubble: #ffe8d8; --bubble-line: #555555; --tab: #ffe8d8; --row: #ffe8d8; --row-hover: #fff4ec;
+  --key: #fff4ec; --pill: #fff4ec; --scrim: #00000000; --code: #fff4ec; --code-word: #fff4ec; --s-function: #a84400; --s-keyword: #a0007a; --s-string: #007a00; --s-number: #cc0000;
+  --s-type: #006b6b; --s-variable: #000000; --s-meta: #0033aa; --shadow-card: 0 4px 16px #00000000; --shadow-menu: 0 0 0 1px var(--line);
+  --shadow-drawer: 0 0 0 1px var(--line); --shadow-edge: inset 0 1px 0 #ffffff00;
+  --name: #333333; --faint: #555555; --tag-0: #0033aa; --tag-1: #a0007a; --tag-2: #007a00; --tag-3: #a84400;
+  --file: #006b6b;
+  --track: var(--hover); --shadow-sunk: inset 0 1px 2px #00000000; --shadow-control: 0 0 0 1px var(--line); --shadow-thumb: 0 0 0 1px var(--line); --shadow-dialog: 0 0 0 1px var(--line-strong);
+}
+/* local theme (custom-docs/eink-theme.md) - eink_custom draws no motion, as the device's "reduce motion" would have it
+   (style.css): every frame of a slide, a fade or the turning ring is one more refresh of the panel. What scripts move
+   (moves.ts, screens/lift.ts) still asks the device: turn on its own setting too. */
+[data-palette="eink_custom"] .breathes { background: var(--behind); }
+[data-palette="eink_custom"] .turns { background: var(--working); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='5.5' cy='5.5' r='4.5' opacity='.27'/%3E%3Cpath d='M2.318 2.318a4.5 4.5 0 0 1 6.364 0'/%3E%3C/svg%3E") 0 0 / 100%; }
+[data-palette="eink_custom"] *, [data-palette="eink_custom"] ::before, [data-palette="eink_custom"] ::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
+/* local theme (custom-docs/eink-theme.md) - eink_custom: the browser's own selection is a system blue, and gray words on
+   it did not read on the panel; selected words are black on the terminal's peach selection instead. */
+[data-palette="eink_custom"] ::selection { background: #ffd0b0; color: var(--strong); }

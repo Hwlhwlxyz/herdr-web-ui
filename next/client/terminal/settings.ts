@@ -159,6 +159,7 @@ const COLORS: Readonly<Record<string, string>> = {
   "charcoal light": "#fafaf9 #242424 #242424 #dedad3 #242424 #b3261e #22743a #8a5300 #0b6e8a #6f42c1 #0f6f74 #5f5b56 #4e4b47 #c92d24 #277d3f #9f6100 #1a7391 #7f52d1 #13767e #111111",
   "tokyo-night dark": "#1a1b26 #c0caf5 #c0caf5 #2d3650",
   "tokyo-night light": "#e1e2e7 #3760bf #3760bf #b6cae7 #3760bf #90001b #405b1f #6c4d1f #004db6 #7847bd #005f4a #41508a #41508a #90001b #405b1f #6c4d1f #004db6 #7847bd #005f4a #3760bf",
+  "eink_custom light": "#ffffff #000000 #000000 #ffd0b0 #000000 #cc0000 #007a00 #a84400 #0033aa #a0007a #008080 #444444 #555555 #e00000 #008a00 #c05000 #1565c0 #b8008a #007f7f #000000", // local theme (custom-docs/eink-theme.md)
 };
 export function colorsNow(): Colors {
   const { theme = "dark", palette = "codex" } = document.documentElement.dataset;

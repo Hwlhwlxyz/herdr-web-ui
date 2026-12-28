@@ -8,7 +8,7 @@ export const words = {
   search: "Search settings", found: "Search results", noneFound: "No settings match.", openPage: (page: string) => `Open ${page}`, restore: "Restore defaults", more: "More settings", changed: (n: number) => `${n} changed`,
   groups: { appearance: "Appearance", chat: "Chat", terminal: "Terminal", alerts: "Alerts", shortcuts: "Shortcuts", agents: "Agents", permissions: "Permissions", models: "Models", usage: "Usage", runtime: "Runtime", devices: "PCs & devices", github: "GitHub", experimental: "Experimental", about: "About" },
   sections: { typography: "Typography", conversation: "Conversation", composer: "Composer", quickReplies: "Quick replies", files: "Files", alertsFrom: "Alerts from", agents: "Agents", connections: "Connections", thisDevice: "This device" },
-  themes: { amber: "Amber", charcoal: "Charcoal", codex: "Codex", catppuccin: "Catppuccin", "catppuccin-latte": "Catppuccin Latte", "tokyo-night": "Tokyo Night", "tokyo-night-day": "Tokyo Night Day" },
+  themes: { amber: "Amber", charcoal: "Charcoal", codex: "Codex", catppuccin: "Catppuccin", "catppuccin-latte": "Catppuccin Latte", "tokyo-night": "Tokyo Night", "tokyo-night-day": "Tokyo Night Day", "eink_custom": "E-ink Custom" /* local theme */ },
   appearance: {
     theme: "Theme", dark: "Dark", light: "Light", system: "System", darkTheme: "Dark theme", lightTheme: "Light theme", before: "Earlier themes", after: "Later themes", showDark: "Show dark themes", showLight: "Show light themes",
     uiFontSize: "Interface font size", uiFont: "Interface font", uiFontCustom: "Custom interface font", custom: "Custom", terminalFont: "Terminal font",
