@@ -40,6 +40,7 @@ import { Head } from "./head.tsx";
 import { Panes } from "./split.tsx";
 import { Strip, useLayout } from "./tabs.tsx";
 import type { Does } from "./talks.tsx";
+import { notesChoice } from "../local/notes/entry.ts"; // local extensions (custom-docs/scratch-notes.md)
 
 /** What a right click has for a tab and a pane; main.tsx fetches it after the first picture. */
 export const usePaneMenu = later(() => import("./pane-menu.tsx"));
@@ -227,6 +228,7 @@ export function PaneScreen(props: ScreenProps) {
       ...narrow ? [] : changesOf,
       ...!collie && settings.pulls && isOn(pc) && !pc.watch ? [{ icon: GitPullRequest, label: t.pullRequests, act: () => openPulls({ of: `${pc.address}|` }) }] : [],
       { icon: Link, label: t.copyLink, act: () => void copyTold(location.href, "link") },
+      notesChoice(), // local extensions
       ...collie && talks && isOn(pc) && !pc.watch ? talks.choicesFor(pane, (what) => setDoes({ of: `${address}|${pane.id}`, what })) : [],
       ...!roomy && alerts.can ? [{ icon: alerts.icon, label: t.alerts, hint: t.alertsNow(alerts.is), act: alerts.turn }] : [],
       // up to here as in the earlier screens, and then what is new

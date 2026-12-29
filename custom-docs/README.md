@@ -6,6 +6,7 @@
 | 文件 | 内容 |
 |---|---|
 | [eink-theme.md](eink-theme.md) | 本地主题 `eink_custom`（彩色墨水屏）：改了哪些上游文件、配色、合并后怎么检查 |
+| [scratch-notes.md](scratch-notes.md) | 临时笔记：右上角「更多」菜单里的记事本，只存在浏览器里，只负责复制 |
 | [no-repo.md](no-repo.md) | 不是 Git 仓库的文件夹，每次打开页面只查一次修改，不再反复出现 404 |
 
 fork 自己的代码放在 `next/client/local/`。对上游文件的改动都带 `local theme` 或 `local extensions` 注释，可以这样列出：
